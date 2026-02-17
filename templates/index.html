@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CELLPOINT | Daily MSM Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; padding-top: 20px; }
+        .container { max-width: 960px; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; margin-bottom: 30px; }
+        .section-title { border-bottom: 2px solid #dee2e6; padding-bottom: 10px; margin-top: 30px; margin-bottom: 20px; color: #495057; }
+        .form-label { font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📋 CELLPOINT – Daily MSM Control Portal</h1>
+
+    <form action="/report" method="POST" enctype="multipart/form-data">
+        
+        <!-- Header Inputs -->
+        <h4 class="section-title">Report Details</h4>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label for="report_date" class="form-label">📄 Report Date</label>
+                <input type="date" class="form-control" id="report_date" name="report_date" required>
+            </div>
+            <div class="col-md-3">
+                <label for="operation_date" class="form-label">🧮 Operation Date</label>
+                <input type="date" class="form-control" id="operation_date" name="operation_date" required>
+            </div>
+            <div class="col-md-3">
+                <label for="branch" class="form-label">Branch</label>
+                <select class="form-select" id="branch" name="branch">
+                    <option value="CellPoint 1">CellPoint 1</option>
+                    <option value="CellPoint 2">CellPoint 2</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="prepared_by" class="form-label">Prepared by</label>
+                <input type="text" class="form-control" id="prepared_by" name="prepared_by" required>
+            </div>
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <label for="submission_time" class="form-label">Submission Time</label>
+                <input type="time" class="form-control" id="submission_time" name="submission_time" value="21:30" required>
+            </div>
+        </div>
+
+        <!-- File Uploads -->
+        <h4 class="section-title">Upload Portals</h4>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label for="sales_file" class="form-label">Upload Sales Excel (.xlsx)</label>
+                <input type="file" class="form-control" id="sales_file" name="sales_file" accept=".xlsx" required>
+            </div>
+            <div class="col-md-6">
+                <label for="emp_file" class="form-label">Upload Employee Excel (.xlsx)</label>
+                <input type="file" class="form-control" id="emp_file" name="emp_file" accept=".xlsx" required>
+            </div>
+        </div>
+
+        <!-- Attendance -->
+        <h4 class="section-title">1️⃣ Daily Attendance & Discipline</h4>
+        <div class="row mb-3">
+            <div class="col">
+                <label class="form-label">Total Staff</label>
+                <input type="number" class="form-control" name="total_staff" min="0" value="0" required>
+            </div>
+            <div class="col">
+                <label class="form-label">Present</label>
+                <input type="number" class="form-control" name="present" min="0" value="0" required>
+            </div>
+            <div class="col">
+                <label class="form-label">Absent</label>
+                <input type="number" class="form-control" name="absent" min="0" value="0" required>
+            </div>
+            <div class="col">
+                <label class="form-label">Late Coming</label>
+                <input type="number" class="form-control" name="late" min="0" value="0" required>
+            </div>
+            <div class="col">
+                <label class="form-label">Approved Leave</label>
+                <input type="number" class="form-control" name="approved" min="0" value="0" required>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label for="remarks" class="form-label">Key Observation / Remarks</label>
+            <textarea class="form-control" id="remarks" name="remarks" rows="3"></textarea>
+        </div>
+
+        <!-- Walk-in -->
+        <h4 class="section-title">5️⃣ Walk-in & Conversion Entry</h4>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Total Walk-ins</label>
+                <input type="number" class="form-control" name="total_walkins" min="0" value="0" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Purchased Customers</label>
+                <input type="number" class="form-control" name="purchased_customers" min="0" value="0" required>
+            </div>
+        </div>
+
+        <!-- Action Plan -->
+        <h4 class="section-title">Action Plan</h4>
+        <div class="mb-2"><input type="text" class="form-control" name="ap1" placeholder="Action 1"></div>
+        <div class="mb-2"><input type="text" class="form-control" name="ap2" placeholder="Action 2"></div>
+        <div class="mb-2"><input type="text" class="form-control" name="ap3" placeholder="Action 3"></div>
+        <div class="mb-2"><input type="text" class="form-control" name="ap4" placeholder="Action 4"></div>
+        <div class="mb-2"><input type="text" class="form-control" name="ap5" placeholder="Action 5"></div>
+
+        <h4 class="section-title">Store Target</h4>
+        <div class="mb-4">
+            <label class="form-label">Today Store Target (₹)</label>
+            <input type="number" class="form-control" name="today_target" min="0" step="1000" value="0" required>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary btn-lg">Generate Report</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Set default dates to today
+    document.getElementById('report_date').valueAsDate = new Date();
+    document.getElementById('operation_date').valueAsDate = new Date();
+</script>
+
+</body>
+</html>
